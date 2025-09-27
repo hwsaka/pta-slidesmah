@@ -1,0 +1,2 @@
+# pta-slidesmah
+スマホ版
