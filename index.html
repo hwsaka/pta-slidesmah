@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あおぞら会 コンセプトブック</title>
+    <!-- Tailwind CSS CDNを読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Interフォント（Tailwindのデフォルト）を使用 */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* 9:16の縦型画面をシミュレーションするためのコンテナスタイル */
+        .phone-container {
+            /* 画面いっぱいに広げ、縦長の比率を意識した最大幅を設定 */
+            width: 100%;
+            height: 100vh;
+            max-width: 450px; /* スマホ画面の最大幅を想定 */
+            margin: 0 auto;
+            overflow-y: auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            position: relative; /* 子要素の配置基準 */
+        }
+
+        /* ページの背景として青空のイメージを固定 */
+        .cover-page {
+            width: 100%;
+            height: 100vh; /* 画面いっぱいに広げる */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
+            padding: 3rem 1.5rem; 
+            
+            /* 青空を連想させるグラデーションを適用 */
+            background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 50%, #1d4ed8 100%); 
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); 
+            /* 表紙が下に隠れないようにrelativeに戻す */
+            position: relative; 
+            z-index: 10;
+        }
+        
+        .main-title {
+            font-size: 2.5rem; 
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .highlight-box {
+            background-color: rgba(255, 255, 255, 0.95); 
+            color: #1e40af; 
+            border-left: 5px solid #fcd34d; 
+            font-weight: 600;
+            line-height: 1.6;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* セクション共通スタイル */
+        .content-section {
+            background-color: white;
+            padding: 2rem 1.5rem;
+            border-bottom: 8px solid #f3f4f6;
+        }
+        
+        .section-title {
+            color: #1d4ed8;
+            border-left: 4px solid #fcd34d;
+            padding-left: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        /* 比較表のスタイル */
+        .comparison-card {
+            display: grid;
+            grid-template-columns: 35% 65%; /* 特徴と内容の比率 */
+            gap: 1px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .comparison-feature {
+            background-color: #eef2ff; /* 薄い青 */
+            color: #1e40af; /* 濃い青 */
+            font-weight: 600;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .comparison-value {
+            padding: 10px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        /* 安心ポイントカードのスタイル */
+        .safety-point-card {
+            background-color: #ecfdf5; /* 薄い緑 */
+            border-top: 6px solid #10b981; /* 濃い緑 */
+            padding: 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* タイムラインのスタイル */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+        }
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #1d4ed8; /* 青 */
+            z-index: 1;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #bfdbfe; /* 薄い青 */
+        }
+        .timeline-item:last-child::before {
+            background-color: #f59e0b; /* オレンジ */
+        }
+
+        /* Q&Aのスタイル */
+        .qa-toggle {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .qa-toggle:hover {
+            background-color: #f3f4f6;
+        }
+        .qa-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #f9fafb;
+        }
+        .qa-answer.open {
+            max-height: 500px; /* 十分な高さを設定 */
+            padding: 1rem 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- スマホ画面をシミュレートするコンテナ -->
+    <div class="phone-container">
+        
+        <!-- ============================================== -->
+        <!-- 1. 表紙エリア (Cover Page) -->
+        <!-- ============================================== -->
+        <div class="cover-page">
+            <!-- 1. トップエリア (旧名称) -->
+            <div class="text-center">
+                <p class="text-lg font-light opacity-80 mb-2">引津小学校PTA</p>
+                <p class="text-sm opacity-60">引津小学校P T Aコンセプトブック</p>
+            </div>
+
+            <!-- 2. 中央エリア (メインタイトルと通称) -->
+            <div class="text-center flex flex-col items-center">
+                
+                <h1 class="main-title text-yellow-300">
+                    新しい<br>
+                    PTAのカタチ
+                </h1>
+                
+                <div class="mt-8">
+                    <p class="text-xl font-medium mb-1">引津小学校PTAボランティアの会</p>
+                    <p class="text-3xl font-extrabold text-white tracking-wider">
+                        通称<span class="ml-2 bg-white text-blue-600 rounded-full px-4 py-1 inline-block shadow-lg">あおぞら会</span>
+                    </p>
+                </div>
+
+                <!-- 3. ハイライトメッセージ (生まれ変わる宣言) -->
+                <div class="highlight-box rounded-lg shadow-xl text-center">
+                    <p class="text-xl mb-2">
+                        純粋なボランティア活動と<br>
+                        自由な保護者の参加ができるように
+                    </p>
+                    <p class="text-lg font-bold">
+                        引津小学校PTAは生まれ変わります！
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4. フッターエリア (日付) -->
+            <div class="text-center">
+                <p class="text-sm opacity-70">2025年9月草案</p>
+            </div>
+
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 2. はじめに (Introduction) -->
+        <!-- ============================================== -->
+        <div class="content-section">
+            <h2 class="text-xl font-bold mb-4 text-gray-800">
+                <span class="text-blue-600 mr-2">💡</span>はじめに: みんなの「声」から生まれた、新しいかたち
+            </h2>
+            
+            <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                引津小学校の保護者と生徒の皆さん、こんにちは。いつも子どもたちを温かく見守り、学校を支えてくださっている皆さんに、PTA会長として心から感謝申し上げます。
+            </p>
+            
+            <!-- アンケート結果の強調 -->
+            <div class="bg-blue-50 border-l-4 border-blue-400 p-3 rounded-md shadow-sm mb-4">
+                <p class="text-sm font-semibold text-blue-800">
+                    ✅ きっかけは、2025年6月の保護者アンケート
+                </p>
+                <p class="text-xs text-blue-700 mt-1">
+                    70%という大変多くの方から回答をいただき、皆さんの率直な「声」が詰まっていました。
+                </p>
+            </div>
+
+            <p class="text-sm text-gray-700 leading-relaxed mb-4">
+                引津小学校は、お互いの顔が見える温かいコミュニティです。しかし、この近しさゆえに「断りづらい」といった<span class="font-bold">同調圧力が生まれやすい</span>ことも、アンケートの声は示唆していました。
+            </p>
+
+            <p class="text-sm text-gray-700 leading-relaxed">
+                誰もがプレッシャーを感じることなく、純粋な<span class="font-bold text-red-500">「応援したい」</span>という気持ちで関われる仕組みこそが必要です。このコンセプトブックが、「あおぞら会」の目的と仕組みの深いご理解の一助となれば幸いです。
+            </p>
+            
+            <p class="text-center font-bold text-base mt-6 text-gray-800">
+                ⬇️ 私たちが向き合った、3つの大きな課題
+            </p>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 3. セクション1 (3つの課題) -->
+        <!-- ============================================== -->
+        <div class="content-section">
+            <h2 class="text-xl section-title text-gray-800">
+                1. なぜPTAは変わるの?<br>
+                <span class="text-base font-normal text-gray-600">~アンケートが見せてくれた、みんなの気持ち~</span>
+            </h2>
+
+            <div class="space-y-4">
+                
+                <!-- 課題 1: 強制 -->
+                <div class="bg-red-50 p-4 rounded-xl shadow-md border-t-4 border-red-500">
+                    <div class="flex items-center mb-2">
+                        <!-- アイコン: 抵抗/強制 -->
+                        <span class="text-3xl mr-3" role="img" aria-label="STOP">✋</span>
+                        <h3 class="text-lg font-bold text-red-700">課題1: 役員・係の強制的な選出</h3>
+                    </div>
+                    <p class="text-sm text-gray-700">
+                        役員になることに「非常に抵抗がある」と答えた方は、<span class="font-bold">53.8%</span>と過半数に上りました。最も多く挙げられた負担が「役員や係の強制的な選出」でした（48.1%）。
+                    </p>
+                </div>
+
+                <!-- 課題 2: 時間 -->
+                <div class="bg-yellow-50 p-4 rounded-xl shadow-md border-t-4 border-yellow-500">
+                    <div class="flex items-center mb-2">
+                        <!-- アイコン: 時間/負担 -->
+                        <span class="text-3xl mr-3" role="img" aria-label="CLOCK">⏰</span>
+                        <h3 class="text-lg font-bold text-yellow-700">課題2: 活動への時間的な負担</h3>
+                    </div>
+                    <p class="text-sm text-gray-700">
+                        負担の第2位は<span class="font-bold">「活動への半強制的な時間的負担」</span>（41.3%）。平日の会議や決められた活動への参加が、大きなプレッシャーとなっていました。
+                    </p>
+                </div>
+
+                <!-- 課題 3: 集中 -->
+                <div class="bg-green-50 p-4 rounded-xl shadow-md border-t-4 border-green-500">
+                    <div class="flex items-center mb-2">
+                        <!-- アイコン: 集中/偏り -->
+                        <span class="text-3xl mr-3" role="img" aria-label="SCALE">⚖️</span>
+                        <h3 class="text-lg font-bold text-green-700">課題3: 一部の人への負担の集中</h3>
+                    </div>
+                    <p class="text-sm text-gray-700">
+                        活動が一部の役員に偏っていると<span class="font-bold">「そう思う」</span>と答えた方は<span class="font-bold">48.1%</span>。善意で引き受けてくださった方々への負担集中が構造的な問題でした。
+                    </p>
+                </div>
+            </div>
+
+            <!-- まとめ強調 -->
+            <div class="mt-6 p-3 bg-blue-100 rounded-lg text-center shadow-inner">
+                <p class="text-base font-bold text-blue-800">
+                    コアな問題は
+                    <span class="text-red-600">「強制」</span>
+                    <span class="text-yellow-600">「時間」</span>
+                    <span class="text-green-600">「負担の集中」</span>
+                </p>
+                <p class="text-sm text-blue-700 mt-1">
+                    これらの課題を乗り越えるための、新しい答えがここにあります。
+                </p>
+            </div>
+            
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 4. セクション2 (あおぞら会名称とスローガン) -->
+        <!-- ============================================== -->
+        <div class="content-section bg-gray-50">
+            <h2 class="text-xl section-title text-gray-800">
+                2. 新しい会の名前は「あおぞら会」！
+            </h2>
+            
+            <p class="text-sm text-gray-700 mb-4 leading-relaxed">
+                新しいボランティア組織の正式名称は「引津小学校ボランティアの会」です。
+            </p>
+
+            <!-- 通称の強調 -->
+            <div class="bg-white p-5 rounded-xl shadow-xl border-b-4 border-orange-400 text-center mb-6">
+                <p class="text-lg font-medium text-gray-600">皆さんに親しみを込めて</p>
+                <p class="text-4xl font-extrabold text-orange-600 mt-1">
+                    「あおぞら会」
+                </p>
+                <p class="text-sm text-gray-700 mt-3 leading-relaxed">
+                    子どもたちの未来が、どこまでも澄み渡る「青空」のようになるよう、皆で支え合っていく願いを込めています。
+                </p>
+            </div>
+            
+            <p class="text-center text-gray-700 font-bold mb-3">その中心となるスローガンが、こちらです。</p>
+
+            <!-- スローガンの強調 -->
+            <div class="bg-blue-600 text-white p-4 rounded-xl shadow-lg border-2 border-white">
+                <p class="text-2xl font-black text-center tracking-wide">
+                    できる人が、<br>
+                    できる時に、<br>
+                    できることを。
+                </p>
+            </div>
+            
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 5. セクション3 (PTAとあおぞら会のちがい) -->
+        <!-- ============================================== -->
+        <div class="content-section">
+            <h2 class="text-xl section-title text-gray-800">
+                3. 何がどう変わるの?<br>
+                <span class="text-base font-normal text-gray-600">~これまでのPTAと「あおぞら会」のちがい~</span>
+            </h2>
+
+            <p class="text-sm text-gray-700 mb-4 leading-relaxed">
+                従来のPTAと新しい「あおぞら会」の違いを、スマホで比較しやすいよう、項目ごとにまとめました。
+            </p>
+            
+            <!-- 比較カードグループ -->
+            <div class="space-y-4">
+                
+                <!-- 比較 1: 参加のしかた -->
+                <div class="comparison-card">
+                    <div class="comparison-feature">🤝 参加のしかた</div>
+                    <div class="comparison-value bg-red-50">
+                        <span class="font-bold text-red-600">【PTA】</span>入会届が必要
+                    </div>
+                    <div class="comparison-feature"></div>
+                    <div class="comparison-value bg-green-50">
+                        <span class="font-bold text-green-600">【あおぞら会】</span>入退会は自由・活動したい人が会員になる
+                    </div>
+                </div>
+
+                <!-- 比較 2: 会費 -->
+                <div class="comparison-card">
+                    <div class="comparison-feature">💰 会費</div>
+                    <div class="comparison-value bg-red-50">
+                        <span class="font-bold text-red-600">【PTA】</span>年会費3,300円が必要
+                    </div>
+                    <div class="comparison-feature"></div>
+                    <div class="comparison-value bg-green-50">
+                        <span class="font-bold text-green-600">【あおぞら会】</span>会費はなし・寄付や助成金で運営
+                    </div>
+                </div>
+
+                <!-- 比較 3: 役員・係 -->
+                <div class="comparison-card">
+                    <div class="comparison-feature">🧑‍⚖️ 役員・係</div>
+                    <div class="comparison-value bg-red-50">
+                        <span class="font-bold text-red-600">【PTA】</span>理事、部長など強制的な選出あり
+                    </div>
+                    <div class="comparison-feature"></div>
+                    <div class="comparison-value bg-green-50">
+                        <span class="font-bold text-green-600">【あおぞら会】</span>役員は代表と連絡係の2名のみ・立候補/推薦で決定
+                    </div>
+                </div>
+
+                <!-- 比較 4: 会議 -->
+                <div class="comparison-card">
+                    <div class="comparison-feature">🗓️ 会議</div>
+                    <div class="comparison-value bg-red-50">
+                        <span class="font-bold text-red-600">【PTA】</span>理事会を毎月開催（年間約10回）
+                    </div>
+                    <div class="comparison-feature"></div>
+                    <div class="comparison-value bg-green-50">
+                        <span class="font-bold text-green-600">【あおぞら会】</span>定期的な理事会・総会はなし
+                    </div>
+                </div>
+                
+                <!-- 比較 5: 活動 -->
+                <div class="comparison-card">
+                    <div class="comparison-feature">🏃 活動</div>
+                    <div class="comparison-value bg-red-50">
+                        <span class="font-bold text-red-600">【PTA】</span>部会などが活動を主催し、参加は半強制
+                    </div>
+                    <div class="comparison-feature"></div>
+                    <div class="comparison-value bg-green-50">
+                        <span class="font-bold text-green-600">【あおぞら会】</span>その都度ボランティアを募集し、自由参加
+                    </div>
+                </div>
+                
+                <!-- 比較 6: 会計 -->
+                <div class="comparison-card">
+                    <div class="comparison-feature">🧾 会計</div>
+                    <div class="comparison-value bg-red-50">
+                        <span class="font-bold text-red-600">【PTA】</span>会計担当が必要（予算、決算、総会報告）
+                    </div>
+                    <div class="comparison-feature"></div>
+                    <div class="comparison-value bg-green-50">
+                        <span class="font-bold text-green-600">【あおぞら会】</span>支出の度にWEBで報告、学校が監査
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- まとめ -->
+            <p class="text-sm text-gray-700 mt-6 leading-relaxed">
+                この変更は、皆さんが感じていた「強制感」や「負担感」をなくし、一人ひとりが「やってみたい」という気持ちから自発的に参加できる環境を作るためのものです。
+            </p>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 6. セクション4 (3つの安心ポイント) -->
+        <!-- ============================================== -->
+        <div class="content-section bg-gray-50">
+            <h2 class="text-xl section-title text-gray-800">
+                4. 新しい「あおぞら会」の3つの安心ポイント
+            </h2>
+
+            <p class="text-sm text-gray-700 mb-6 leading-relaxed">
+                保護者の皆さまが「これなら参加できるかも」と感じられるよう、新しい仕組みには3つの大きな安心ポイントがあります。
+            </p>
+            
+            <div class="space-y-6">
+                
+                <!-- ポイント 1: 自由な参加 -->
+                <div class="safety-point-card">
+                    <div class="flex items-start mb-2">
+                        <span class="text-2xl text-green-600 mr-3 mt-0.5" role="img" aria-label="CHECK">✅</span>
+                        <div>
+                            <h3 class="text-lg font-bold text-green-800">ポイント1: いつでも、だれでも、無理なく参加</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 ml-8 leading-relaxed">
+                        入会も退会も<span class="font-bold text-blue-600">完全に自由</span>で、年会費もありません。会員でなくても「この活動だけ手伝いたい」というスポット参加も大歓迎です。
+                    </p>
+                </div>
+
+                <!-- ポイント 2: シンプルな運営 -->
+                <div class="safety-point-card">
+                    <div class="flex items-start mb-2">
+                        <span class="text-2xl text-green-600 mr-3 mt-0.5" role="img" aria-label="CHECK">✅</span>
+                        <div>
+                            <h3 class="text-lg font-bold text-green-800">ポイント2: わかりやすい、シンプルな運営</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 ml-8 leading-relaxed">
+                        運営は「代表」と「連絡係」の<span class="font-bold text-blue-600">わずか2名</span>。お金の流れもガラス張りで、経費発生の都度報告し、年度末には学校が会計監査を行います。
+                    </p>
+                </div>
+
+                <!-- ポイント 3: もしもの時も安心のサポート -->
+                <div class="safety-point-card">
+                    <div class="flex items-start mb-2">
+                        <span class="text-2xl text-green-600 mr-3 mt-0.5" role="img" aria-label="CHECK">✅</span>
+                        <div>
+                            <h3 class="text-lg font-bold text-green-800">ポイント3: もしもの時も安心のサポート</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 ml-8 leading-relaxed">
+                        活動中の万が一の事故に備える<span class="font-bold text-blue-600">「PTA活動災害保障」は継続</span>します。また、新体制が軌道に乗るよう、最初の2年間は現在のPTA役員がサポート役員として支えます。
+                    </p>
+                </div>
+                
+            </div>
+            
+            <p class="text-center font-bold text-base mt-6 text-gray-800">
+                ⬇️ どんな活動で関われるの？
+            </p>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 7. セクション5 (具体的な活動内容) -->
+        <!-- ============================================== -->
+        <div class="content-section">
+            <h2 class="text-xl section-title text-gray-800">
+                5. 具体的にどんな活動をするの?<br>
+                <span class="text-base font-normal text-gray-600">~みんなでつくる、楽しい学校生活~</span>
+            </h2>
+
+            <p class="text-sm text-gray-700 mb-4 leading-relaxed">
+                「あおぞら会」では、子どもたちの学校生活を豊かにするために、以下のような活動でボランティアを募集します。
+            </p>
+            
+            <div class="bg-yellow-50 border-l-4 border-yellow-500 p-3 rounded-md mb-6">
+                <p class="text-sm font-semibold text-yellow-800">
+                    📢 これは「義務」ではなく、あくまで「協力のお願い」です。興味のある活動があれば、ぜひご参加ください。
+                </p>
+            </div>
+            
+            <!-- 活動リスト -->
+            <ul class="space-y-3 text-sm text-gray-700 list-none p-0">
+                <li class="flex items-start">
+                    <span class="text-lg text-blue-500 mr-2" role="img" aria-label="SPORTS">🤸</span>
+                    <div>
+                        <span class="font-bold">学校行事のお手伝い:</span> 運動会の準備や当日の補助など。
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-lg text-blue-500 mr-2" role="img" aria-label="GARDEN">🌱</span>
+                    <div>
+                        <span class="font-bold">環境整備活動:</span> 草刈りなどの環境整備活動。
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-lg text-blue-500 mr-2" role="img" aria-label="SAFETY">🚨</span>
+                    <div>
+                        <span class="font-bold">安全・見守り活動:</span> あいさつ運動への参加、青色防犯パトロールへの搭乗。
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-lg text-blue-500 mr-2" role="img" aria-label="FESTIVAL">🎊</span>
+                    <div>
+                        <span class="font-bold">地域連携・イベント:</span> 地域のお祭り（あおぞらフェスタ）や相撲大会の人的支援。
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-lg text-blue-500 mr-2" role="img" aria-label="OTHERS">📚</span>
+                    <div>
+                        <span class="font-bold">その他:</span> 入学式・卒業式への出席、地域の会議への参加など。
+                    </div>
+                </li>
+            </ul>
+
+            <p class="text-sm text-gray-700 mt-6 leading-relaxed">
+                この新しい体制への移行は、皆さんのご理解を得ながら、計画的に、そして丁寧に進めていきます。
+            </p>
+        </div>
+        
+        <!-- ============================================== -->
+        <!-- 8. セクション6 (新体制スタートまでの道のり) -->
+        <!-- ============================================== -->
+        <div class="content-section bg-blue-50">
+            <h2 class="text-xl section-title text-gray-800">
+                6. 新体制スタートまでの道のり
+            </h2>
+
+            <p class="text-sm text-gray-700 mb-6 leading-relaxed">
+                新しいボランティア組織への移行は、以下のスケジュールに沿って、慎重に進めてまいります。
+            </p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3 class="font-bold text-base text-blue-700">1. 2025年10月: ご案内</h3>
+                    <p class="text-sm text-gray-700 ml-4">保護者の皆様へ、新体制の方針と新しい規約案をご案内します。</p>
+                </div>
+                <div class="timeline-item">
+                    <h3 class="font-bold text-base text-blue-700">2. 2026年4月: トライアル開始</h3>
+                    <p class="text-sm text-gray-700 ml-4">新しい規約を想定した形での活動を、試験的にスタートさせます。</p>
+                </div>
+                <div class="timeline-item">
+                    <h3 class="font-bold text-base text-blue-700">3. 2027年3月: 最終決定</h3>
+                    <p class="text-sm text-gray-700 ml-4">臨時PTA総会にて、新しい規約を施行するための最終決議を行います。</p>
+                </div>
+                <div class="timeline-item">
+                    <h3 class="font-bold text-lg text-orange-600">4. 2027年4月: 「あおぞら会」正式スタート！</h3>
+                    <p class="text-sm text-gray-700 ml-4">PTAボランティア団体「あおぞら会」が、いよいよ正式に発足します。</p>
+                </div>
+            </div>
+
+            <p class="text-center font-bold text-base mt-6 text-gray-800">
+                ⬇️ 新しい仕組みに関する疑問を解決！
+            </p>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 9. Q&A (気になること、お答えします) -->
+        <!-- ============================================== -->
+        <div class="content-section">
+            <h2 class="text-xl section-title text-gray-800">
+                7. Q&A: 気になること、お答えします
+            </h2>
+            
+            <!-- Q&Aグループ -->
+            <div class="space-y-3">
+                
+                <!-- Q1 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+                    <div class="qa-toggle p-4 flex justify-between items-center text-gray-800 font-bold" onclick="toggleAnswer('q1')">
+                        <span>Q1: ボランティアだけでは、人が集まらないのでは?</span>
+                        <span id="icon-q1" class="text-xl transform transition-transform duration-300">+</span>
+                    </div>
+                    <div id="q1" class="qa-answer text-sm text-gray-700">
+                        <p>A1: もし人が集まらなければ、その活動が本当に必要か、あるいはやり方を見直すべきかを考える良い機会だと捉えます。無理に活動を維持することはありません。</p>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+                    <div class="qa-toggle p-4 flex justify-between items-center text-gray-800 font-bold" onclick="toggleAnswer('q2')">
+                        <span>Q2: 役員（代表・連絡係）の立候補者がいなかったら?</span>
+                        <span id="icon-q2" class="text-xl transform transition-transform duration-300">+</span>
+                    </div>
+                    <div id="q2" class="qa-answer text-sm text-gray-700">
+                        <p>A2: その場合は、会のあり方自体を皆で検討し直すことになります。会の解散も選択肢の一つです。ただし、ご安心ください。2030年までは役員を決定済みです。</p>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+                    <div class="qa-toggle p-4 flex justify-between items-center text-gray-800 font-bold" onclick="toggleAnswer('q3')">
+                        <span>Q3: 従来のPTA活動に戻したい場合は?</span>
+                        <span id="icon-q3" class="text-xl transform transition-transform duration-300">+</span>
+                    </div>
+                    <div id="q3" class="qa-answer text-sm text-gray-700">
+                        <p>A3: 新たに会則を策定し直し、運営する複数の理事の立候補があれば実現できます。会のあり方は、会員の皆さんの意思で決めていくことができます。</p>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+                    <div class="qa-toggle p-4 flex justify-between items-center text-gray-800 font-bold" onclick="toggleAnswer('q4')">
+                        <span>Q4: 行政区の役員さんの負担が増えませんか?</span>
+                        <span id="icon-q4" class="text-xl transform transition-transform duration-300">+</span>
+                    </div>
+                    <div id="q4" class="qa-answer text-sm text-gray-700">
+                        <p>A4: いいえ、むしろ負担は減る見込みです。これまでお願いしていたPTAの役員会への出席や、行政区からの部長選出がなくなります。ご協力をお願いするのは、LINEグループでボランティア募集の案内を共有していただくなど、最小限になります。</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 10. おわりに (Conclusion) -->
+        <!-- ============================================== -->
+        <div class="content-section bg-indigo-50 text-center">
+            <h2 class="text-xl section-title text-gray-800 border-none px-0 text-center">
+                おわりに: 子どもたちの未来のために
+            </h2>
+            
+            <p class="text-sm text-gray-700 mb-4 leading-relaxed">
+                「あおぞら会」の目的は、ただ一つ。
+            </p>
+            
+            <div class="bg-indigo-100 p-4 rounded-xl shadow-md border-b-4 border-indigo-500">
+                <p class="text-base font-bold text-indigo-800">
+                    「引津小学校の子どもたちが健やかに成長し、安全な毎日を送れるよう、学校と地域を応援すること」です。
+                </p>
+            </div>
+            
+            <p class="text-sm text-gray-700 mt-6 leading-relaxed">
+                これからは、スローガンである
+                <span class="font-bold text-blue-600">「できる人が、できる時に、できることを」</span>を合言葉に、一人ひとりが無理なく関われる、前向きなサポート体制を皆で築いていきたいと思います。
+            </p>
+            
+            <p class="text-lg font-extrabold text-blue-800 mt-6">
+                新しい「あおぞら会」という物語を、<br>
+                皆さんと一緒に紡いでいけることを心から願っています。
+            </p>
+            
+            <p class="text-sm text-gray-500 mt-8 mb-2">
+                引津小学校PTAボランティアの会<br>
+                （あおぞら会）
+            </p>
+        </div>
+
+        <!-- ページ最下部 -->
+        <div class="h-10"></div> 
+        
+    </div>
+
+    <script>
+        /**
+         * Q&Aのアコーディオン開閉を切り替える関数
+         * @param {string} id - 回答要素のID (例: 'q1')
+         */
+        function toggleAnswer(id) {
+            const answer = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+
+            // すでに開いている要素をすべて閉じる
+            document.querySelectorAll('.qa-answer.open').forEach(item => {
+                if (item.id !== id) {
+                    item.classList.remove('open');
+                    document.getElementById('icon-' + item.id).textContent = '+';
+                }
+            });
+
+            // 現在の要素の開閉を切り替える
+            if (answer.classList.contains('open')) {
+                // 閉じる
+                answer.classList.remove('open');
+                icon.textContent = '+';
+            } else {
+                // 開く
+                answer.classList.add('open');
+                icon.textContent = '−';
+            }
+        }
+    </script>
+</body>
+</html>
